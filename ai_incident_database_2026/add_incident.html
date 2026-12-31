@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Incident · 2026 Global AI Incident Database</title>
+  <style>
+    :root {
+      --obsidian: #0A1420;
+      --obsidian-2: #122133;
+      --ivory: #FAF9F5;
+      --white: #FFFFFF;
+      --ink: #16202B;
+      --muted: #6B7280;
+      --rule: #DDD9D0;
+      --teal: #138A82;
+      --teal-lt: #24B0A6;
+      --teal-bg: #ECF6F5;
+      --teal-bd: #C5E3E0;
+      --gold: #BE953F;
+      --gold-lt: #D9B664;
+      --gold-bg: #FBF6EA;
+      --gold-bd: #E8D5AA;
+      --crit: #A12626;
+      --crit-bg: #FAEEEC;
+      --crit-bd: #E5C2BE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      background: var(--obsidian);
+      color: var(--white);
+      border-bottom: 3px solid var(--gold);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--teal-lt);
+      font-weight: 700;
+    }
+    header h1 {
+      margin: 4px 0 0;
+      font-family: Georgia, "Libertinus Serif", serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .badge {
+      background: var(--gold-lt);
+      color: var(--obsidian);
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+    }
+    main {
+      max-width: 1120px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--obsidian);
+      border-radius: 3px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card.teal { border-top-color: var(--teal); }
+    .card.gold { border-top-color: var(--gold); }
+    .card-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--teal);
+      margin: 0 0 12px;
+    }
+    .card.gold .card-title { color: var(--gold); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 11px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 11px; }
+    @media (max-width: 600px) { .row, .row-3 { grid-template-columns: 1fr; } }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    label .req { color: var(--crit); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      background: #FCFBF8;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: var(--white);
+    }
+    textarea { min-height: 62px; resize: vertical; }
+    .dropzone {
+      border: 2px dashed var(--teal-bd);
+      background: var(--teal-bg);
+      border-radius: 4px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.dragover { border-color: var(--teal); background: #DDF0EE; }
+    .dropzone.error { border-color: var(--crit); background: var(--crit-bg); }
+    .dropzone.ok { border-color: var(--teal); background: #E4F5F3; }
+    .dropzone p { margin: 4px 0; font-size: 12px; color: var(--ink); }
+    .dropzone .hint { font-size: 11px; color: var(--muted); }
+    .status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .status-pill.pending { background: var(--gold-bg); color: #8A641A; border: 1px solid var(--gold-bd); }
+    .status-pill.ok { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal-bd); }
+    .status-pill.err { background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-bd); }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .compare-box {
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      padding: 6px;
+      background: #F6F4EE;
+    }
+    .compare-box .cap {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .compare-box img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: var(--obsidian);
+    }
+    .compare-box .meta {
+      margin-top: 4px;
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+    .placeholder {
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ECEAE3;
+      color: var(--muted);
+      font-size: 11px;
+      border-radius: 2px;
+      text-align: center;
+      padding: 8px;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      border: none;
+      border-radius: 3px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+    }
+    button.primary { background: var(--obsidian); color: var(--white); }
+    button.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.teal { background: var(--teal); color: var(--white); }
+    button.teal:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.gold { background: var(--gold-bg); color: #7C5812; border: 1px solid var(--gold-bd); }
+    button.gold:disabled { opacity: 0.4; cursor: not-allowed; }
+    pre {
+      background: var(--obsidian);
+      color: #E2E8F0;
+      padding: 12px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+    .staged-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      font-size: 11.5px;
+    }
+    .staged-item img {
+      width: 56px;
+      height: 36px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid var(--rule);
+    }
+    .staged-item .hash {
+      font-family: Consolas, monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+    .source-row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1.3fr auto;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .source-row button { padding: 6px 9px; background: var(--crit-bg); color: var(--crit); border: 1px solid var(--crit-bd); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="kicker">2026 Global AI Incident Database · Submission &amp; Staging Tool</div>
+      <h1>Add New Incident (Unique Image Required)</h1>
+    </div>
+    <div class="badge">OFFLINE · SHA-256 DEDUP</div>
+  </header>
+
+  <main>
+    <!-- LEFT: 18-FIELD INCIDENT FORM -->
+    <section>
+      <form id="incForm">
+        <div class="card">
+          <div class="card-title">01–06 · Identification, Dates &amp; Classification</div>
+          <div class="row-3">
+            <div>
+              <label for="incId">01 · Incident ID <span class="req">*</span></label>
+              <input id="incId" required value="INC-2026-051" />
+            </div>
+            <div>
+              <label for="month">Month <span class="req">*</span></label>
+              <select id="month">
+                <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+                <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+                <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+                <option value="10">October</option><option value="11">November</option><option value="12" selected>December</option>
+              </select>
+            </div>
+            <div>
+              <label for="severity">06 · Severity <span class="req">*</span></label>
+              <select id="severity">
+                <option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-bottom:11px;">
+            <label for="title">Incident Title <span class="req">*</span></label>
+            <input id="title" required placeholder="Concise, factual headline for the dossier" />
+          </div>
+          <div class="row">
+            <div>
+              <label for="occDate">02 · Date of Occurrence <span class="req">*</span></label>
+              <input id="occDate" required placeholder="e.g., December 28, 2026" />
+            </div>
+            <div>
+              <label for="discDate">03 · Date of Disclosure <span class="req">*</span></label>
+              <input id="discDate" required placeholder="e.g., December 30, 2026 (official advisory)" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div>
+              <label for="location">04 · Location <span class="req">*</span></label>
+              <input id="location" required placeholder="City, State / Country" />
+            </div>
+            <div>
+              <label for="region">Region <span class="req">*</span></label>
+              <select id="region">
+                <option>North America</option><option>Global / Multi-Region</option><option>Asia-Pacific</option>
+                <option>Europe</option><option>Africa</option><option>Middle East</option><option>Latin America</option>
+              </select>
+            </div>
+            <div>
+              <label for="country">Country <span class="req">*</span></label>
+              <input id="country" required placeholder="e.g., United States" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div>
+              <label for="category">05 · Category <span class="req">*</span></label>
+              <select id="category">
+                <option>Cybersecurity &amp; Supply Chain</option>
+                <option>Autonomous Agent Failure</option>
+                <option>Misinformation &amp; Synthetic Media</option>
+                <option>Legal, Judicial &amp; Regulatory</option>
+                <option>Privacy, Data Leaks &amp; Surveillance</option>
+                <option>Safety, Ethics &amp; Physical Harm</option>
+                <option>Healthcare &amp; Clinical AI</option>
+                <option>Hallucination &amp; System Malfunction</option>
+                <option>Bias, Discrimination &amp; Labor</option>
+                <option>Corporate, Policy &amp; Governance</option>
+                <option>IP, Copyright &amp; Training Data</option>
+              </select>
+            </div>
+            <div>
+              <label for="subcategory">Subcategory <span class="req">*</span></label>
+              <input id="subcategory" required placeholder="Specific risk vector" />
+            </div>
+            <div>
+              <label for="evidence">Evidence Status <span class="req">*</span></label>
+              <select id="evidence">
+                <option>Verified Fact</option>
+                <option>Ongoing Investigation / Litigation</option>
+                <option>Allegation / Preliminary</option>
+                <option>Research Evaluation Finding</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card teal">
+          <div class="card-title">07–17 · Narrative, Analysis &amp; Lessons</div>
+          <div class="row">
+            <div>
+              <label for="actors">07 · Actors / Organizations <span class="req">*</span></label>
+              <input id="actors" required placeholder="Companies, agencies, or individuals involved" />
+            </div>
+            <div>
+              <label for="aiSystem">09 · AI Technology / System <span class="req">*</span></label>
+              <input id="aiSystem" required placeholder="Model, agent, or system name" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <label for="description">08 · Detailed Incident Report <span class="req">*</span></label>
+            <textarea id="description" required placeholder="Verified factual summary of what happened..."></textarea>
+          </div>
+          <div class="row">
+            <div>
+              <label for="rootCause">10 · Root Cause &amp; Factors <span class="req">*</span></label>
+              <textarea id="rootCause" required></textarea>
+            </div>
+            <div>
+              <label for="howOccurred">11 · How It Occurred <span class="req">*</span></label>
+              <textarea id="howOccurred" required></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="impact">12 · Impact Assessment <span class="req">*</span></label>
+              <textarea id="impact" required></textarea>
+            </div>
+            <div>
+              <label for="consequences">13 · Financial, Legal &amp; Op. Consequences <span class="req">*</span></label>
+              <textarea id="consequences" required></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="response">14 · Response &amp; Mitigation <span class="req">*</span></label>
+              <textarea id="response" required></textarea>
+            </div>
+            <div>
+              <label for="regulatory">15 · Regulatory Actions &amp; Litigation <span class="req">*</span></label>
+              <textarea id="regulatory" required></textarea>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="status">16 · Current Status <span class="req">*</span></label>
+              <textarea id="status" required></textarea>
+            </div>
+            <div>
+              <label for="lessons">17 · Lessons Learned &amp; Recommendations <span class="req">*</span></label>
+              <textarea id="lessons" required></textarea>
+            </div>
+          </div>
+          <div>
+            <label for="evidenceNote">Verification Note <span class="req">*</span></label>
+            <input id="evidenceNote" required placeholder="Distinguish confirmed facts from allegations or undisclosed items." />
+          </div>
+        </div>
+
+        <div class="card gold">
+          <div class="card-title">18 · Credible Sources</div>
+          <div id="sourcesWrap"></div>
+          <button type="button" class="gold" id="addSourceBtn">+ Add Source Row</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- RIGHT: MANDATORY UNIQUE IMAGE UPLOAD & SIDE-BY-SIDE COMPARISON -->
+    <aside>
+      <div class="card teal">
+        <div class="card-title">Required · Unique Incident Image &amp; Comparison</div>
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <p><strong>Click or drag &amp; drop a unique image here</strong></p>
+          <p class="hint">JPG, PNG, or WebP · Checked via SHA-256 against all 12 built-in assets &amp; staged incidents</p>
+          <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden />
+          <div id="imgStatus" class="status-pill pending">IMAGE REQUIRED · NOT UPLOADED</div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label for="imgCaption">Image Caption / Credit <span class="req">*</span></label>
+          <input id="imgCaption" placeholder="e.g., Screenshot / photo / diagram of INC-2026-051 (source credit)" />
+        </div>
+
+        <div class="compare">
+          <div class="compare-box">
+            <div class="cap">Uploaded Unique Image</div>
+            <div id="uploadedPreview" class="placeholder">Upload an image to compare side-by-side</div>
+            <div id="uploadedMeta" class="meta">No file selected</div>
+          </div>
+          <div class="compare-box">
+            <div class="cap">Category Default (Reference)</div>
+            <img id="defaultRefImg" alt="Category default artwork" src="assets/cat_cyber.jpg" />
+            <div id="defaultRefMeta" class="meta">assets/cat_cyber.jpg</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="teal" id="stageBtn" disabled>Stage Incident + Export</button>
+          <button type="button" class="primary" id="downloadImgBtn" disabled>Download Image</button>
+          <button type="button" class="gold" id="copyBtn" disabled>Copy Typst Snippet</button>
+        </div>
+        <pre id="snippetOut">// Upload a unique image and complete required fields to generate the ready-to-paste Typst entry.</pre>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Rebuild PDF Command</div>
+        <p style="font-size:11.5px; color:var(--muted); margin:0 0 6px;">
+          1. Save the downloaded image into <code>ai_incident_database_2026/assets/</code>.<br />
+          2. Paste the snippet into the matching quarterly file (<code>data_q1.typ</code>–<code>data_q4.typ</code>).<br />
+          3. Run:
+        </p>
+        <pre style="max-height:70px;">typst compile ai_incident_database_2026/main.typ 2026_Global_AI_Incident_Database.pdf</pre>
+      </div>
+
+      <div class="card gold">
+        <div class="card-title">Staged Incidents (Local Session)</div>
+        <div id="stagedList" style="font-size:11.5px; color:var(--muted);">No new incidents staged yet.</div>
+        <div class="btn-row">
+          <button type="button" class="gold" id="clearStagedBtn">Clear Local Session</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Known SHA-256 hashes of existing assets in ai_incident_database_2026/assets/
+    const EXISTING_HASHES = {
+      "d08babb77cca77f6531588bfd50b3145ed54356917c00842c58cdfcb084c03a2": "back_art.jpg",
+      "b029d0b2921a44c85deaf718bde9c42fa04bdfb43212852452d66967fc70fc7a": "cat_cyber.jpg",
+      "102707acc9b38c33f478baa9138626a83627bd698f8b965dff4448d8360b6d3f": "cat_gov.jpg",
+      "4c017061ab67cfbdaaf24d6ae4004af2f5160ee1d02b8a7fd15640bf0d4b1283": "cat_health.jpg",
+      "7857ce393f50d6a08b755cf738935993c0bdc474166e799ad938352e235021c7": "cat_labor.jpg",
+      "9c1acda4bb4dabfd852fc1624155deb90cfde5fadbc6bf2ef1441af979fa4441": "cat_privacy.jpg",
+      "548b741bde2a101fc7aa1d4f47458a1bb6733b342049a9f4fc009ddf64db80b7": "cat_privacy_waves.jpg",
+      "2f03b066ea204d754a510c3494a408e62fd705e9c1c83dd3a0f33fa993e6f919": "cat_safety.jpg",
+      "fad55a7038252cc448c8176052c163cb92db18c8d4e9a45f33c0ac3fb5565106": "cover_art.jpg",
+      "0d4796810e96058a6aee1b29794e19f2aa86fcd2a0dfc24377e68ead36314a52": "feature_nodes.jpg",
+      "e099484479234d7f5a43274ef2599ad62584bb3c8a3e3b6ccda4de75007b3a8e": "prisms.jpg",
+      "bfc186f8478f322391438f81c787b468520ef6dc2649c94cf3822469b650eb78": "rings.jpg"
+    };
+
+    const CATEGORY_ART = {
+      "Cybersecurity & Supply Chain": "assets/cat_cyber.jpg",
+      "Autonomous Agent Failure": "assets/feature_nodes.jpg",
+      "Misinformation & Synthetic Media": "assets/prisms.jpg",
+      "Legal, Judicial & Regulatory": "assets/cat_privacy.jpg",
+      "Privacy, Data Leaks & Surveillance": "assets/cat_privacy_waves.jpg",
+      "Safety, Ethics & Physical Harm": "assets/cat_safety.jpg",
+      "Healthcare & Clinical AI": "assets/cat_health.jpg",
+      "Corporate, Policy & Governance": "assets/cat_gov.jpg",
+      "Bias, Discrimination & Labor": "assets/cat_labor.jpg",
+      "Hallucination & System Malfunction": "assets/rings.jpg",
+      "IP, Copyright & Training Data": "assets/cover_art.jpg"
+    };
+
+    const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const STORAGE_KEY = "ai_incident_db_2026_staged";
+
+    let staged = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let currentImage = null; // { file, hash, dataUrl, ext, width, height, targetName, isUnique }
+
+    const $ = id => document.getElementById(id);
+
+    function escTypst(s) {
+      return (s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\r?\n/g, " ").trim();
+    }
+
+    async function sha256Hex(buffer) {
+      const digest = await crypto.subtle.digest("SHA-256", buffer);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function slugFilename(id, ext) {
+      return id.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") + "." + ext;
+    }
+
+    function addSourceRow(pub = "", title = "", url = "") {
+      const row = document.createElement("div");
+      row.className = "source-row";
+      row.innerHTML = `
+        <input class="src-pub" placeholder="Publisher" value="${pub}" />
+        <input class="src-title" placeholder="Report / filing title" value="${title}" />
+        <input class="src-url" placeholder="https://..." value="${url}" />
+        <button type="button" title="Remove">×</button>
+      `;
+      row.querySelector("button").onclick = () => row.remove();
+      $("sourcesWrap").appendChild(row);
+    }
+
+    addSourceRow();
+
+    $("addSourceBtn").onclick = () => addSourceRow();
+
+    function updateCategoryRef() {
+      const path = CATEGORY_ART[$("category").value] || "assets/cat_cyber.jpg";
+      $("defaultRefImg").src = path;
+      $("defaultRefMeta").textContent = path;
+    }
+    $("category").onchange = updateCategoryRef;
+    updateCategoryRef();
+
+    function checkButtons() {
+      const ok = Boolean(currentImage && currentImage.isUnique);
+      $("stageBtn").disabled = !ok;
+      $("downloadImgBtn").disabled = !ok;
+      $("copyBtn").disabled = !ok;
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        $("dropzone").className = "dropzone error";
+        $("imgStatus").className = "status-pill err";
+        $("imgStatus").textContent = "UNSUPPORTED FORMAT · USE JPG, PNG, OR WEBP";
+        currentImage = null;
+        checkButtons();
+        return;
+      }
+      const buf = await file.arrayBuffer();
+      const hash = await sha256Hex(buf);
+      const dataUrl = await new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.readAsDataURL(file);
+      });
+      const dims = await new Promise(res => {
+        const im = new Image();
+        im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight });
+        im.onerror = () => res({ w: 0, h: 0 });
+        im.src = dataUrl;
+      });
+      const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+      const dupAsset = EXISTING_HASHES[hash];
+      const dupStaged = staged.find(x => x.hash === hash);
+
+      const previewEl = $("uploadedPreview");
+      previewEl.outerHTML = `<img id="uploadedPreview" alt="Uploaded incident image" src="${dataUrl}" />`;
+
+      const targetName = slugFilename($("incId").value || "inc_2026_new", ext);
+      $("uploadedMeta").textContent = `${file.name} · ${dims.w}×${dims.h} · ${(file.size/1024).toFixed(1)} KB · SHA-256 ${hash.slice(0, 12)}…`;
+
+      if (dupAsset || dupStaged) {
+        $("dropzone").className = "dropzone error";
+        $("imgStatus").className = "status-pill err";
+        $("imgStatus").textContent = `DUPLICATE IMAGE BLOCKED · MATCHES ${dupAsset || dupStaged.id}`;
+        currentImage = { file, hash, dataUrl, ext, width: dims.w, height: dims.h, targetName, isUnique: false };
+      } else {
+        $("dropzone").className = "dropzone ok";
+        $("imgStatus").className = "status-pill ok";
+        $("imgStatus").textContent = `UNIQUE IMAGE VERIFIED · WILL SAVE AS assets/${targetName}`;
+        currentImage = { file, hash, dataUrl, ext, width: dims.w, height: dims.h, targetName, isUnique: true };
+        renderSnippet();
+      }
+      checkButtons();
+    }
+
+    $("dropzone").onclick = () => $("imageInput").click();
+    $("dropzone").addEventListener("dragover", e => { e.preventDefault(); $("dropzone").classList.add("dragover"); });
+    $("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("dragover"));
+    $("dropzone").addEventListener("drop", e => {
+      e.preventDefault();
+      $("dropzone").classList.remove("dragover");
+      handleFile(e.dataTransfer.files[0]);
+    });
+    $("imageInput").onchange = e => handleFile(e.target.files[0]);
+
+    function buildSnippet() {
+      const mNum = Number($("month").value);
+      const id = $("incId").value.trim() || "INC-2026-051";
+      const targetName = currentImage ? slugFilename(id, currentImage.ext) : "inc_2026_051.jpg";
+      const srcRows = Array.from(document.querySelectorAll(".source-row")).map(r => ({
+        pub: r.querySelector(".src-pub").value.trim(),
+        title: r.querySelector(".src-title").value.trim(),
+        url: r.querySelector(".src-url").value.trim()
+      })).filter(s => s.pub || s.title || s.url);
+
+      const srcLines = srcRows.length
+        ? srcRows.map(s => `      (pub: "${escTypst(s.pub)}", title: "${escTypst(s.title)}", url: "${escTypst(s.url)}"),`).join("\n")
+        : `      (pub: "Source Name", title: "Official report or filing title", url: "https://example.org"),`;
+
+      return `  (
+    id: "${escTypst(id)}",
+    month: "${MONTH_NAMES[mNum - 1]}",
+    month_num: ${mNum},
+    title: "${escTypst($("title").value)}",
+    occ_date: "${escTypst($("occDate").value)}",
+    disc_date: "${escTypst($("discDate").value)}",
+    location: "${escTypst($("location").value)}",
+    region: "${escTypst($("region").value)}",
+    country: "${escTypst($("country").value)}",
+    category: "${escTypst($("category").value)}",
+    subcategory: "${escTypst($("subcategory").value)}",
+    severity: "${escTypst($("severity").value)}",
+    evidence: "${escTypst($("evidence").value)}",
+    evidence_note: "${escTypst($("evidenceNote").value)}",
+    image: "assets/${targetName}",
+    image_caption: "${escTypst($("imgCaption").value)}",
+    actors: "${escTypst($("actors").value)}",
+    ai_system: "${escTypst($("aiSystem").value)}",
+    description: "${escTypst($("description").value)}",
+    root_cause: "${escTypst($("rootCause").value)}",
+    how_occurred: "${escTypst($("howOccurred").value)}",
+    impact: "${escTypst($("impact").value)}",
+    consequences: "${escTypst($("consequences").value)}",
+    response: "${escTypst($("response").value)}",
+    regulatory: "${escTypst($("regulatory").value)}",
+    status: "${escTypst($("status").value)}",
+    lessons: "${escTypst($("lessons").value)}",
+    sources: (
+${srcLines}
+    ),
+  ),`;
+    }
+
+    function renderSnippet() {
+      if (currentImage && currentImage.isUnique) {
+        $("snippetOut").textContent = buildSnippet();
+      }
+    }
+
+    $("incForm").addEventListener("input", renderSnippet);
+    $("imgCaption").addEventListener("input", renderSnippet);
+
+    function downloadImage() {
+      if (!currentImage || !currentImage.isUnique) return;
+      const name = slugFilename($("incId").value.trim() || "INC-2026-051", currentImage.ext);
+      const a = document.createElement("a");
+      a.href = currentImage.dataUrl;
+      a.download = name;
+      a.click();
+    }
+
+    $("downloadImgBtn").onclick = downloadImage;
+
+    $("copyBtn").onclick = async () => {
+      if (!currentImage || !currentImage.isUnique) return;
+      renderSnippet();
+      await navigator.clipboard.writeText($("snippetOut").textContent);
+      $("copyBtn").textContent = "Copied!";
+      setTimeout(() => { $("copyBtn").textContent = "Copy Typst Snippet"; }, 1400);
+    };
+
+    function renderStaged() {
+      if (!staged.length) {
+        $("stagedList").textContent = "No new incidents staged yet.";
+        return;
+      }
+      $("stagedList").innerHTML = staged.map(s => `
+        <div class="staged-item">
+          <img src="${s.thumb}" alt="${s.id}" />
+          <div>
+            <div><strong>${s.id}</strong> — ${s.title || "(Untitled)"}</div>
+            <div class="hash">assets/${s.imageName} · SHA-256 ${s.hash.slice(0, 12)}…</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    $("stageBtn").onclick = () => {
+      if (!currentImage || !currentImage.isUnique) return;
+      if (!$("incForm").reportValidity()) return;
+      const id = $("incId").value.trim();
+      const imageName = slugFilename(id, currentImage.ext);
+      const snippet = buildSnippet();
+      $("snippetOut").textContent = snippet;
+
+      staged.push({
+        id,
+        title: $("title").value.trim(),
+        imageName,
+        hash: currentImage.hash,
+        thumb: currentImage.dataUrl
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(staged));
+      renderStaged();
+      downloadImage();
+
+      const nextNum = 51 + staged.length;
+      $("incId").value = `INC-2026-${String(nextNum).padStart(3, "0")}`;
+      currentImage = null;
+      $("imageInput").value = "";
+      $("dropzone").className = "dropzone";
+      $("imgStatus").className = "status-pill pending";
+      $("imgStatus").textContent = "STAGED! UPLOAD A NEW UNIQUE IMAGE FOR NEXT INCIDENT";
+      checkButtons();
+    };
+
+    $("clearStagedBtn").onclick = () => {
+      staged = [];
+      localStorage.removeItem(STORAGE_KEY);
+      renderStaged();
+    };
+
+    renderStaged();
+  </script>
+</body>
+</html>
