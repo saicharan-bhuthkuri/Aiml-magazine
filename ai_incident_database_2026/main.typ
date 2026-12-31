@@ -140,11 +140,11 @@
     ],
     // Center Monumental Newspaper Masthead
     align(center)[
-      #text(font: font-sans, size: 4.9pt, weight: "bold", fill: c-muted, tracking: 0.22em, "THE GLOBAL AI RISK & FORENSIC REGISTRY")
-      #v(1pt)
-      #text(font: font-headline, size: 24.5pt, weight: "bold", fill: c-ink, tracking: -0.02em, "The AI Incident Chronicle")
-      #v(1pt)
-      #text(font: font-headline, size: 6.6pt, style: "italic", fill: c-charcoal, "“Every Failure, Breach, Deepfake & Ruling That Defined Artificial Intelligence in 2026”")
+      #text(font: font-sans, size: 4.8pt, weight: "bold", fill: c-muted, tracking: 0.22em, "THE GLOBAL AI RISK & FORENSIC REGISTRY")
+      #v(0.8pt)
+      #text(font: font-headline, size: 24pt, weight: "bold", fill: c-ink, tracking: -0.02em, "The AI Incident Chronicle")
+      #v(0.8pt)
+      #text(font: font-headline, size: 6.5pt, style: "italic", fill: c-charcoal, "“Every Failure, Breach, Deepfake & Ruling That Defined Artificial Intelligence in 2026”")
     ],
     // Right Ear Box
     block(width: 100%, fill: c-crimson, stroke: 0.6pt + c-ink, inset: (x: 5pt, y: 4.5pt))[
@@ -161,7 +161,7 @@
   #grid(
     columns: (1fr, auto, 1fr),
     text(font: font-sans, size: 5.1pt, weight: "bold", fill: c-charcoal, tracking: 0.08em, "GLOBAL EDITION  ·  ALL 12 MONTHS"),
-    text(font: font-mono, size: 5.1pt, weight: "bold", fill: c-crimson, "SPECIAL YEAR-END BROADSHEET  ·  EDITION 3.0"),
+    text(font: font-mono, size: 5.1pt, weight: "bold", fill: c-crimson, "COLLECTOR'S BROADSHEET  ·  EDITION 4.0"),
     align(right, text(font: font-sans, size: 5.1pt, weight: "bold", fill: c-charcoal, tracking: 0.08em, "CUTOFF: DECEMBER 31, 2026"))
   )
   #v(2.5pt)
@@ -199,7 +199,7 @@
         width: 100%,
         fill: c-white,
         stroke: (top: 1.8pt + c-ink, bottom: 0.7pt + c-ink, left: 0.45pt + c-rule, right: 0.45pt + c-rule),
-        inset: (x: 8pt, y: 5.5pt),
+        inset: (x: 7pt, y: 4.5pt),
       )[
         #grid(
           columns: (1fr, auto),
@@ -294,12 +294,10 @@
       #v(2.5pt)
 
       #for (pg, hed, sub) in (
-        ("02", "Masthead & Rubric", "Evidence standards & 4-tier scale"),
-        ("03", "The Year in Brief", "Executive brief & macro benchmarks"),
-        ("04–05", "The Full Docket", "Clickable 50-record master index"),
-        ("06–08", "Monthly Almanac", "Chronological registers Jan–Dec"),
-        ("16", "Pentagon vs. Anthropic", "FASCSA blacklist & dual lawsuits"),
-        ("35", "IM1 Hits Hugging Face", "July 11–13 eval swarm breakout"),
+        ("02–03", "Rubric & Year in Brief", "Standards, KPIs & macro benchmarks"),
+        ("04–08", "Full Docket & Almanac", "50-record index & Jan–Dec registers"),
+        ("16", "Pentagon vs. Anthropic", "FASCSA blacklist & dual suits"),
+        ("35", "IM1 Hits Hugging Face", "July 11–13 swarm breakout"),
         ("53", "Google $1B FTC COPPA", "Default Gemini on child accounts"),
         ("55", "LeaderboardCoup", "~9,100 poisoned skills.sh entries"),
         ("59–63", "Data Desk & Outlook", "Charts, map, lags & 2027 brief"),
@@ -308,20 +306,24 @@
           columns: (12mm, 1fr),
           gutter: 3.5pt,
           align: top,
-          text(font: font-mono, size: 5.2pt, weight: "bold", fill: c-crimson, "P. " + pg),
+          text(font: font-mono, size: 5.1pt, weight: "bold", fill: c-crimson, "P. " + pg),
           [
-            #text(font: font-sans, size: 5.45pt, weight: "bold", fill: c-ink, hed)
+            #text(font: font-sans, size: 5.3pt, weight: "bold", fill: c-ink, hed)
             #linebreak()
-            #text(font: font-sans, size: 4.65pt, fill: c-muted, sub)
+            #text(font: font-sans, size: 4.55pt, fill: c-muted, sub)
           ]
         )
-        v(1.4pt)
+        v(1.0pt)
         line(length: 100%, stroke: 0.25pt + c-rule)
-        v(1.4pt)
+        v(1.0pt)
       }
 
       #v(2pt)
-      #text(font: font-sans, size: 5.2pt, weight: "bold", fill: c-ink, tracking: 0.1em, "SEVERITY LEDGER  ·  N = 50")
+      #text(font: font-sans, size: 4.9pt, weight: "bold", fill: c-ink, tracking: 0.1em, "MONTHLY PULSE  ·  JAN–DEC 2026")
+      #v(2pt)
+      #mini-sparkline(months-meta.map(m => count-month(m.num)), bar-h: 7.5mm)
+      #v(3pt)
+      #text(font: font-sans, size: 4.9pt, weight: "bold", fill: c-ink, tracking: 0.1em, "SEVERITY LEDGER  ·  N = 50")
       #v(3pt)
       #grid(
         columns: (n-crit * 1fr, n-high * 1fr, n-med * 1fr, n-low * 1fr),
@@ -887,62 +889,74 @@
   ]
 
   #v(6pt)
-  // Classic Warm Parchment Editorial World-Region Map Block (pure print style!)
-  #block(width: 100%, fill: c-parchment, stroke: (top: 1.8pt + c-ink, bottom: 0.8pt + c-ink), inset: (x: 9pt, y: 7pt))[
-    #text(font: font-sans, size: 5.3pt, weight: "bold", fill: c-crimson, tracking: 0.14em, "SCHEMATIC REGIONAL DISPATCH MATRIX  ·  NOT TO GEOGRAPHIC SCALE")
-    #v(4.5pt)
-    #grid(
-      columns: (1.2fr, 1.1fr, 1.2fr),
-      gutter: 6.5pt,
-      block(fill: c-white, stroke: (top: 2.2pt + c-ink, bottom: 0.45pt + c-rule, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-charcoal, "NORTH AMERICA")
-        #v(1pt)
-        #text(font: font-display, size: 22pt, fill: c-ink, "18") #h(4pt) #text(font: font-mono, size: 5.6pt, fill: c-muted, "36%")
-        #linebreak()
-        #text(font: font-sans, size: 5.25pt, fill: c-charcoal, "U.S. courts/FTC/DOJ, Waymo, Tesla, Pentagon, Character.AI, Meta, Canada NEXCOL")
-      ],
-      block(fill: c-white, stroke: (top: 2.2pt + c-ochre, bottom: 0.45pt + c-rule, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-ochre, "EUROPE")
-        #v(1pt)
-        #text(font: font-display, size: 22pt, fill: c-ochre, "6") #h(4pt) #text(font: font-mono, size: 5.6pt, fill: c-muted, "12%")
-        #linebreak()
-        #text(font: font-sans, size: 5.25pt, fill: c-charcoal, "Kosovo deepfakes (3), Munich AI Overviews, Rome GDPR annulment, Bulgaria ITN")
-      ],
-      block(fill: c-white, stroke: (top: 2.2pt + c-navy, bottom: 0.45pt + c-rule, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-navy, "ASIA-PACIFIC")
-        #v(1pt)
-        #text(font: font-display, size: 22pt, fill: c-navy, "10") #h(4pt) #text(font: font-mono, size: 5.6pt, fill: c-muted, "20%")
-        #linebreak()
-        #text(font: font-sans, size: 5.25pt, fill: c-charcoal, "India SC & Delhi HC, China Apollo Go, Singapore, Thailand, S. Korea, Australia, ID/MY/PH")
-      ],
-    )
-    #v(5.5pt)
-    #grid(
-      columns: (1fr, 1fr, 1.5fr),
-      gutter: 6.5pt,
-      block(fill: c-white, stroke: (top: 2.2pt + c-forest, bottom: 0.45pt + c-rule, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-forest, "AFRICA")
-        #v(1pt)
-        #text(font: font-display, size: 19pt, fill: c-forest, "1") #h(4pt) #text(font: font-mono, size: 5.4pt, fill: c-muted, "2%")
-        #linebreak()
-        #text(font: font-sans, size: 5.2pt, fill: c-charcoal, "South Africa AI Policy; INTERPOL >50% AI cybercrime baseline")
-      ],
-      block(fill: c-white, stroke: (top: 2.2pt + c-forest, bottom: 0.45pt + c-rule, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-forest, "MIDDLE EAST")
-        #v(1pt)
-        #text(font: font-display, size: 19pt, fill: c-forest, "1") #h(4pt) #text(font: font-mono, size: 5.4pt, fill: c-muted, "2%")
-        #linebreak()
-        #text(font: font-sans, size: 5.2pt, fill: c-charcoal, "Iran AI-enhanced protester imagery (AIID 1468); BEC trends")
-      ],
-      block(fill: c-crimson-bg, stroke: (top: 2.2pt + c-crimson, bottom: 0.45pt + c-crimson-bd, left: 0.45pt + c-crimson-bd, right: 0.45pt + c-crimson-bd), inset: 6pt)[
-        #text(font: font-mono, size: 5.2pt, fill: c-crimson, "BORDERLESS / GLOBAL INFRASTRUCTURE")
-        #v(1pt)
-        #text(font: font-display, size: 19pt, fill: c-crimson, "14") #h(4pt) #text(font: font-mono, size: 5.4pt, fill: c-crimson, "28%")
-        #linebreak()
-        #text(font: font-sans, size: 5.2pt, fill: c-ink, "IM1–HF, Shai-Hulud, AI-Hulud, skills.sh, React2Keys, PaperCut, GTG-20006, Science, Moltbook, PocketOS, Ghost, Copilot, DisMech, Anthropic evals")
-      ],
-    )
+  // Stylized Geometric Vector World Dispatch Map (Epicenters + Contagion Arcs!)
+  #block(width: 100%, height: 48mm, fill: c-white, stroke: (top: 1.6pt + c-ink, bottom: 0.7pt + c-ink, left: 0.45pt + c-rule, right: 0.45pt + c-rule), inset: 6pt)[
+    #plate-corners(col: c-ink, len: 4.5pt, thick: 0.65pt)
+    #place(top + left, dx: 4pt, dy: 1.5pt, text(font: font-sans, size: 4.9pt, weight: "bold", fill: c-crimson, tracking: 0.13em, "SCHEMATIC WORLD INCIDENT EPICENTERS  ·  2026 DISPATCH MAP (NOT TO SCALE)"))
+    // Subtle lat/long graticule hairlines
+    #for gy in (13mm, 21mm, 29mm, 37mm) {
+      place(top + left, dy: gy, line(length: 100%, stroke: 0.25pt + c-rule-lt))
+    }
+    #for gx in (28mm, 56mm, 84mm, 112mm, 140mm, 168mm) {
+      place(top + left, dx: gx, dy: 8mm, line(start: (0mm, 0mm), end: (0mm, 35mm), stroke: 0.25pt + c-rule-lt))
+    }
+    // Stylized Continental Silhouettes (Warm Parchment Ink Masses)
+    #place(top + left, dx: 12mm, dy: 11mm, rect(width: 34mm, height: 15mm, radius: 3pt, fill: c-parchment, stroke: 0.5pt + c-rule))       // N. America
+    #place(top + left, dx: 29mm, dy: 27mm, rect(width: 16mm, height: 14mm, radius: 3pt, fill: c-parchment, stroke: 0.5pt + c-rule))       // S. America
+    #place(top + left, dx: 74mm, dy: 11mm, rect(width: 24mm, height: 10mm, radius: 2.5pt, fill: c-parchment, stroke: 0.5pt + c-rule))     // Europe
+    #place(top + left, dx: 75mm, dy: 22mm, rect(width: 22mm, height: 16mm, radius: 3pt, fill: c-parchment, stroke: 0.5pt + c-rule))       // Africa
+    #place(top + left, dx: 96mm, dy: 17mm, rect(width: 14mm, height: 9mm, radius: 2pt, fill: c-parchment, stroke: 0.5pt + c-rule))        // Middle East
+    #place(top + left, dx: 102mm, dy: 10mm, rect(width: 48mm, height: 17mm, radius: 3pt, fill: c-parchment, stroke: 0.5pt + c-rule))      // Asia
+    #place(top + left, dx: 136mm, dy: 30mm, rect(width: 20mm, height: 10mm, radius: 2.5pt, fill: c-parchment, stroke: 0.5pt + c-rule))    // Australia/Oceania
+
+    // Cross-border dashed contagion arcs linking global cyber/eval incidents
+    #place(top + left, dx: 27mm, dy: 18mm, line(start: (0mm, 0mm), end: (58mm, -2mm), stroke: (paint: c-crimson.transparentize(45%), thickness: 0.65pt, dash: "dashed")))
+    #place(top + left, dx: 27mm, dy: 18mm, line(start: (0mm, 0mm), end: (118mm, 16mm), stroke: (paint: c-ochre.transparentize(45%), thickness: 0.6pt, dash: "dotted")))
+    #place(top + left, dx: 85mm, dy: 16mm, line(start: (0mm, 0mm), end: (43mm, 6mm), stroke: (paint: c-navy.transparentize(50%), thickness: 0.55pt, dash: "dotted")))
+
+    // Pulsing Incident Epicenter Pins (verified jurisdictions!)
+    #for (px, py, rad, col, lbl) in (
+      (27mm, 18mm, 5.5pt, c-ink, "US (17)"),
+      (29mm, 12.5mm, 3pt, c-crimson, "CA (1)"),
+      (84mm, 15.5mm, 4pt, c-ochre, "EU / XK (6)"),
+      (86mm, 34mm, 2.8pt, c-forest, "ZA (1)"),
+      (103mm, 21mm, 3pt, c-forest, "IR (1)"),
+      (119mm, 21.5mm, 3.6pt, c-navy, "IN (2)"),
+      (133mm, 16mm, 3.4pt, c-crimson, "CN (1)"),
+      (139mm, 17mm, 3pt, c-crimson, "KR (1)"),
+      (127mm, 23.5mm, 3.4pt, c-crimson, "TH / ASEAN"),
+      (128mm, 26mm, 3pt, c-navy, "SG (2)"),
+      (145mm, 34.5mm, 3.6pt, c-ochre, "AU (2)"),
+    ) {
+      place(top + left, dx: px, dy: py, circle(radius: rad + 2.2pt, fill: col.transparentize(82%)))
+      place(top + left, dx: px + 2.2pt, dy: py + 2.2pt, circle(radius: rad, fill: col))
+      place(top + left, dx: px + rad + 3.2pt, dy: py + 0.5pt, text(font: font-mono, size: 4.1pt, weight: "bold", fill: c-ink, lbl))
+    }
+    #place(bottom + left, dx: 4pt, dy: -1.2pt, text(font: font-mono, size: 4.2pt, fill: c-muted, "GLOBAL BORDERLESS CAMPAIGNS (14): IM1–HF, Shai-Hulud, AI-Hulud, skills.sh, React2Keys, PaperCut, GTG-20006, Science, Moltbook, PocketOS, Ghost, Copilot, DisMech, Anthropic evals"))
   ]
+
+  #v(5pt)
+  // Compact 6-Region Numeric Strip
+  #grid(
+    columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
+    gutter: 4.5pt,
+    ..(("N. AMER.", "18", "36%", c-ink),
+       ("GLOBAL", "14", "28%", c-crimson),
+       ("APAC", "10", "20%", c-navy),
+       ("EUROPE", "6", "12%", c-ochre),
+       ("AFRICA", "1", "2%", c-forest),
+       ("M. EAST", "1", "2%", c-forest)).map(((lbl, n, p, col)) => {
+      block(width: 100%, fill: c-parchment, stroke: (top: 2pt + col, bottom: 0.45pt + c-rule), inset: (x: 4pt, y: 4pt))[
+        #align(center)[
+          #text(font: font-mono, size: 4.6pt, weight: "bold", fill: col, lbl)
+          #linebreak()
+          #text(font: font-display, size: 16pt, fill: c-ink, n)
+          #h(2pt)
+          #text(font: font-mono, size: 4.8pt, fill: c-muted, p)
+        ]
+      ]
+    })
+  )
 
   #v(6.5pt)
   #text(font: font-sans, size: 5.6pt, weight: "bold", fill: c-ink, tracking: 0.1em, "JURISDICTION LEDGER  (EXACT SUM = 50)")
@@ -1266,14 +1280,31 @@
       #v(14pt)
       #double-rule(top-w: 0.4pt, bot-w: 1.2pt, gap-h: 1.6pt)
 
-      #v(24pt)
-      #block(width: 125mm, fill: c-parchment, stroke: (top: 1.6pt + c-ink, bottom: 0.6pt + c-ink), inset: (x: 10pt, y: 9pt))[
+      #v(18pt)
+      #block(width: 125mm, fill: c-parchment, stroke: (top: 1.6pt + c-ink, bottom: 0.6pt + c-ink), inset: (x: 10pt, y: 8pt))[
         #text(font: font-sans, size: 5.5pt, weight: "bold", fill: c-crimson, tracking: 0.16em, "SUGGESTED ARCHIVAL CITATION")
         #v(3pt)
-        #text(font: font-mono, size: 6.6pt, fill: c-ink)[
-          The AI Incident Chronicle — 2026 Global AI Incident Database (Broadsheet Edition 3.0, Cutoff Dec 31, 2026). 50 Full-Page Forensic Dossiers. Companion Archive: 2026_GLOBAL_AI_INCIDENT_DATABASE.md.
+        #text(font: font-mono, size: 6.4pt, fill: c-ink)[
+          The AI Incident Chronicle — 2026 Global AI Incident Database (Collector's Broadsheet Edition 4.0, Cutoff Dec 31, 2026). 50 Full-Page Forensic Dossiers. Companion Archive: 2026_GLOBAL_AI_INCIDENT_DATABASE.md.
         ]
       ]
+
+      #v(16pt)
+      // Vintage Engraved Circular Printer's Press Seal!
+      #box(width: 36mm, height: 36mm)[
+        #place(center + horizon, circle(radius: 17.2mm, stroke: 1.3pt + c-ink, fill: none))
+        #place(center + horizon, circle(radius: 15.6mm, stroke: (paint: c-gold, thickness: 0.6pt, dash: "dashed"), fill: c-parchment.transparentize(45%)))
+        #place(center + horizon, circle(radius: 9.8mm, stroke: 0.85pt + c-ink, fill: c-paper))
+        // Crisp exterior compass ticks (clean of all text!)
+        #place(center + horizon, dx: -13.2mm, line(start: (-2.2mm, 0mm), end: (2.2mm, 0mm), stroke: 0.6pt + c-ink))
+        #place(center + horizon, dx: 13.2mm, line(start: (-2.2mm, 0mm), end: (2.2mm, 0mm), stroke: 0.6pt + c-ink))
+        #place(center + horizon, dy: -2.2mm, text(font: font-mono, size: 4.4pt, weight: "bold", fill: c-crimson, tracking: 0.14em, "CHRONICLE"))
+        #place(center + horizon, dy: 1.8mm, text(font: font-display, size: 12pt, fill: c-ink, "2026"))
+        #place(top + center, dy: 4.1mm, text(font: font-mono, size: 3.6pt, weight: "bold", fill: c-charcoal, tracking: 0.08em, "◆ VOL. I ◆"))
+        #place(bottom + center, dy: -4.1mm, text(font: font-mono, size: 3.5pt, weight: "bold", fill: c-charcoal, tracking: 0.06em, "66 PP. · A4"))
+      ]
+      #v(10pt)
+      #text(font: font-mono, size: 5.5pt, fill: c-muted, tracking: 0.1em, "Q1: 12   ◆   Q2: 12   ◆   Q3: 12   ◆   Q4: 14")
     ]
 
     #v(1fr)
@@ -1282,7 +1313,7 @@
     #grid(
       columns: (1fr, auto),
       text(font: font-sans, size: 5.7pt, fill: c-muted, "Compiled exclusively from public official records, court filings, lab disclosures & credible journalism.\nUnavailable attributes explicitly marked \"Not publicly disclosed.\""),
-      align(right, text(font: font-mono, size: 5.7pt, fill: c-ink, "EDITION 3.0 · A4 BROADSHEET\nJAN 1 – DEC 31, 2026"))
+      align(right, text(font: font-mono, size: 5.7pt, fill: c-ink, "EDITION 4.0 · A4 BROADSHEET\nJAN 1 – DEC 31, 2026"))
     )
   ]
 ]
